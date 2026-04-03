@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="나반석 한의사 - 침, 도침, 한약, 추나, 약침 전문 한의사">
+  <title>나반석 한의사 | 한의원</title>
+
+  <!-- Google Fonts: Noto Sans KR -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#2563EB', dark: '#1D4ED8' },
+            accent: '#10B981',
+          },
+          fontFamily: {
+            korean: ['"Noto Sans KR"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 한국어 최적화 */
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      word-break: keep-all;
+    }
+
+    /* 스무스 스크롤 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Scroll reveal 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* 타임라인 선 */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #E5E7EB;
+    }
+
+    /* 모션 감소 (접근성) */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 네비게이션 로고 도트 */
+    .logo-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #2563EB;
+      border-radius: 50%;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body class="bg-white font-korean antialiased text-gray-900">
+
+  <!-- Navigation Bar -->
+  <nav id="navbar" class="bg-white/90 backdrop-blur-md shadow-sm fixed top-0 w-full z-50 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a href="#hero" class="text-xl font-bold text-gray-900">
+            나반석<span class="logo-dot"></span>한의원
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex space-x-8">
+          <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">소개</a>
+          <a href="#skills" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">진료</a>
+          <a href="#education" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">학력</a>
+          <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium transition-colors duration-200">연락처</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="md:hidden text-gray-700 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded p-2">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-gray-100">
+        <a href="#about" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded transition-colors">소개</a>
+        <a href="#skills" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded transition-colors">진료</a>
+        <a href="#education" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded transition-colors">학력</a>
+        <a href="#contact" class="block px-4 py-2 text-gray-700 hover:text-primary hover:bg-gray-50 rounded transition-colors">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen bg-white pt-24 pb-12 md:pt-32 md:pb-24 flex items-center">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Left: Text Content -->
+        <div class="reveal">
+          <div class="inline-block bg-blue-50 text-blue-600 rounded-full px-4 py-2 text-sm font-medium mb-6">
+            한의사 전문의
+          </div>
+
+          <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-4">
+            나반석
+          </h1>
+
+          <p class="text-xl text-gray-600 mb-2 font-medium">
+            Oriental Medicine Doctor
+          </p>
+
+          <p class="text-gray-700 text-lg leading-relaxed mb-8">
+            안녕하세요. 한의사 나반석입니다.<br>
+            통증은 조기 치료가 중요합니다.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-700 transition-colors text-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+              진료 예약
+            </a>
+            <a href="#about" class="inline-block border-2 border-gray-300 text-gray-700 font-semibold px-8 py-3 rounded-full hover:bg-gray-50 transition-colors text-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+              소개 보기
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Profile Photo -->
+        <div class="flex justify-center reveal">
+          <div class="relative w-80 h-80 rounded-full overflow-hidden shadow-2xl border-8 border-gray-100">
+            <img src="https://picsum.photos/seed/doctor/400/400" alt="나반석 한의사" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium tracking-widest text-sm uppercase">About</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3">의사 소개</h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Left: Image -->
+        <div class="reveal">
+          <img src="https://picsum.photos/seed/clinic/600/400" alt="한의원 내부" class="rounded-2xl shadow-md object-cover w-full">
+        </div>
+
+        <!-- Right: Content -->
+        <div class="reveal">
+          <blockquote class="border-l-4 border-blue-600 pl-6 italic text-gray-700 text-lg mb-10">
+            "통증 치료는 빠를수록 좋습니다. 저는 최신 한의학 기술과 전통 치료법을 결합하여 환자분의 건강을 되찾아드리겠습니다."
+          </blockquote>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center">
+              <div class="text-3xl font-bold text-primary mb-2">31</div>
+              <p class="text-sm text-gray-600">나이</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center">
+              <div class="text-3xl font-bold text-primary mb-2">2021</div>
+              <p class="text-sm text-gray-600">졸업</p>
+            </div>
+            <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-center">
+              <div class="text-3xl font-bold text-primary mb-2">5개</div>
+              <p class="text-sm text-gray-600">진료과목</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium tracking-widest text-sm uppercase">Services</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3">진료 술기</h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+        <!-- Skill 1: 침 -->
+        <div class="reveal reveal-delay-1 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-6 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">침</h3>
+          <p class="text-gray-600 text-sm">경혈에 침을 놓아 기혈 순환을 돕고 통증을 완화합니다</p>
+        </div>
+
+        <!-- Skill 2: 도침 -->
+        <div class="reveal reveal-delay-2 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-6 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h2m0-18v18m0-18l6-3m-6 3l6 3m0 0h2a2 2 0 012 2v12a2 2 0 01-2 2h-2m0-18v18m6-18v18"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">도침</h3>
+          <p class="text-gray-600 text-sm">결절 및 유착 조직을 안전하게 치료합니다</p>
+        </div>
+
+        <!-- Skill 3: 한약 -->
+        <div class="reveal reveal-delay-3 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-6 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">한약</h3>
+          <p class="text-gray-600 text-sm">개인 맞춤형 한약 처방으로 근본 치료합니다</p>
+        </div>
+
+        <!-- Skill 4: 추나 -->
+        <div class="reveal reveal-delay-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-6 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m0 0l-2-1m2 1v2.5M14 4l-2 1m0 0L10 4m2 1V6.5"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">추나</h3>
+          <p class="text-gray-600 text-sm">척추 및 관절 교정으로 정렬을 개선합니다</p>
+        </div>
+
+        <!-- Skill 5: 약침 -->
+        <div class="reveal reveal-delay-5 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-6 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">약침</h3>
+          <p class="text-gray-600 text-sm">한약 추출물을 경혈에 주입하는 치료법입니다</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-24 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium tracking-widest text-sm uppercase">Education</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3">학력</h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline relative pl-0">
+        <!-- Education Item 1 -->
+        <div class="reveal reveal-delay-1 pl-12 relative mb-8">
+          <div class="absolute left-2 top-2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-md"></div>
+          <div class="bg-white rounded-xl border-l-4 border-primary shadow-sm p-6">
+            <div class="text-sm text-primary font-semibold uppercase tracking-wide mb-1">2021</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">동신대학교 한의학과 졸업</h3>
+            <p class="text-gray-600">Bachelor of Oriental Medicine</p>
+          </div>
+        </div>
+
+        <!-- Education Item 2 -->
+        <div class="reveal reveal-delay-2 pl-12 relative">
+          <div class="absolute left-2 top-2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-md"></div>
+          <div class="bg-white rounded-xl border-l-4 border-primary shadow-sm p-6">
+            <div class="text-sm text-primary font-semibold uppercase tracking-wide mb-1">2021</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">한의사 면허 취득</h3>
+            <p class="text-gray-600">Licensed Oriental Medicine Doctor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal">
+        <span class="text-primary font-medium tracking-widest text-sm uppercase">Contact</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3">연락처</h2>
+        <div class="w-16 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <!-- Email Card -->
+        <div class="reveal reveal-delay-1 bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">이메일</h3>
+          <a href="mailto:qkstjr4980@gamil.com" class="text-blue-600 hover:text-blue-700 font-medium break-all">
+            qkstjr4980@gamil.com
+          </a>
+        </div>
+
+        <!-- Location Card -->
+        <div class="reveal reveal-delay-2 bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">진료 예약</h3>
+          <p class="text-gray-600">전화 또는 이메일로<br>예약 문의 가능합니다</p>
+        </div>
+
+        <!-- Hours Card -->
+        <div class="reveal reveal-delay-3 bg-gray-50 border border-gray-100 rounded-2xl p-8 text-center">
+          <div class="flex justify-center mb-4">
+            <div class="bg-blue-50 rounded-xl p-4 text-blue-600">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">진료 시간</h3>
+          <p class="text-gray-600">평일<br>09:00 - 18:00</p>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="text-center reveal">
+        <a href="mailto:qkstjr4980@gamil.com" class="inline-block bg-blue-600 text-white font-semibold px-10 py-4 rounded-full hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+          이메일로 문의하기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center border-t border-gray-800 pt-8">
+        <p class="text-sm">
+          © 2025 나반석 한의사. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 opacity-0 invisible transition-all duration-300 w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" title="Back to top">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+
+  <script>
+    // ===== Mobile Menu Toggle =====
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ===== Navbar Background on Scroll =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-lg');
+      } else {
+        navbar.classList.remove('shadow-lg');
+      }
+    });
+
+    // ===== Active Nav Link Highlighting =====
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['hero', 'about', 'skills', 'education', 'contact'];
+
+    const observerOptions = {
+      threshold: 0.3,
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('text-primary', 'font-bold');
+            link.classList.add('text-gray-700');
+          });
+
+          const activeLink = document.querySelector(`a[href="#${entry.target.id}"]`);
+          if (activeLink) {
+            activeLink.classList.remove('text-gray-700');
+            activeLink.classList.add('text-primary', 'font-bold');
+          }
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(sectionId => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    // ===== Scroll Reveal Animation =====
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -80px 0px'
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // ===== Back to Top Button =====
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.remove('opacity-0', 'invisible');
+        backToTopBtn.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'invisible');
+        backToTopBtn.classList.remove('opacity-100', 'visible');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== Smooth Scroll Fallback =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

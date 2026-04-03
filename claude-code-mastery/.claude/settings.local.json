@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npx:*)",
+      "Bash(printf \"No\\\\nNo\\\\n\")",
+      "Bash(printf \"No\\\\nYes\\\\n\")",
+      "Bash(timeout 60 sh -c 'printf \"\"No\\\\n\"\" | npx create-next-app@latest baby-feeding-tracker --typescript --tailwind --app --eslint --no-git --import-alias \"\"@/*\"\" 2>&1')",
+      "Bash(npm init:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(cp:*)",
+      "Bash(ls -la /Users/nbs/workspace/claude-code-mastery/baby-feeding-tracker-mobile/app/\\\\\\(tabs\\\\\\)/)",
+      "Bash(grep -E \"\\\\.\\(json|js|jsx|tsx|ts|md\\)$\")",
+      "Bash(ls /Users/nbs/workspace/claude-code-mastery/baby-feeding-tracker-mobile/app/\\\\\\(tabs\\\\\\))"
+    ]
+  },
+  "outputStyle": "beginner"
+}
